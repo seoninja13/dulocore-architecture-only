@@ -105,6 +105,35 @@ domain docs to apply any one principle.
 - **F9** Encapsulation (presentation ≠ logic).  **F10** KISS + YAGNI.
 - Every domain above is a *specialized enforcer* of a subset of these ten. The ten are the fixed point; the porting work is the enforcement.
 
+## 11 · Autonomous execution
+- **P11.1** Freeze goal, budget, and deadline at session start; read them from disk each iteration.
+- **P11.2** A budget guardrail that aggregates spend across the whole run; check before each costly action.
+- **P11.3** Checkpoint after each completed unit (not on a timer); resume by skipping done work.
+- **P11.4** A file-polled kill switch, not signal handling; the human's stop always wins promptly.
+- **P11.5** A circuit breaker on *consecutive* failures; one success resets it.
+- **P11.6** Re-derive inherited blockers from ground truth; never copy a diagnosis forward unverified.
+- **P11.7** Save on a tight cadence; write the commit message before staging to avoid attribution races.
+- **P11.8** Honor the stated time box; leaving work at the deadline is correct, not failure.
+
+## 12 · Knowledge-base architecture
+- **P12.1** Separate raw facts, compiled knowledge, and the schema that governs compilation.
+- **P12.2** Pre-compile into an index; don't re-synthesize from raw on every query.
+- **P12.3** Navigate by progressive disclosure: index → page → source.
+- **P12.4** Trigger compilation on a fact-count threshold, not on context pressure.
+- **P12.5** Compile differently per fact type; match the format to how the knowledge will be used.
+- **P12.6** Link and deduplicate at ingest; lint the base for decay on a schedule.
+- **P12.7** Compilation is idempotent; raw facts are append-only and untouchable.
+
+## 13 · Closed-loop validation
+- **P13.1** Validation is layers; each catches a different failure class (overlap is cost, not safety).
+- **P13.2** Iterate against a measurable threshold, with a hard attempt cap.
+- **P13.3** Classify the failure, then route: same approach / different approach / escalate.
+- **P13.4** Close the loop: verify, then route the failure back to the stage that owns it.
+- **P13.5** Back every validation claim with a checkable artifact (hash it; missing or changed = invalid).
+- **P13.6** Break a wedge with a fresh attempt carrying the full failure history.
+- **P13.7** Set the abort condition before you start, and honor it.
+- *(On a single tier there is no stronger model to escalate to — leverage is layering, classification, routing, and thresholds.)*
+
 ---
 
 *Extracted from DuloCore, 2026-06-13. Code-free by design — built to be lifted into a different

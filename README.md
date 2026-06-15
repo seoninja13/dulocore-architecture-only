@@ -56,6 +56,9 @@ Each principle has the same four-part shape:
 | 08 | [Memory & Context](08-MEMORY-AND-CONTEXT.md) | Memory as typed facts; preferences-and-rulings-only; progressive context offload; verify recalled claims. |
 | 09 | [Communication & Reporting](09-COMMUNICATION-AND-REPORTING.md) | Single channel to the human; one structured question per message; report faithfully; confirm before irreversible; instance coherence. |
 | 10 | [Software Fundamentals Root](10-SOFTWARE-FUNDAMENTALS-ROOT.md) | The ten classical principles every gate is a specialized enforcer of (Pocock 6 + SOLID/DRY/KISS/YAGNI). |
+| 11 | [Autonomous Execution](11-AUTONOMOUS-EXECUTION.md) | Running unattended with guardrails — freeze goal/budget/deadline; checkpoint & resume; kill switch; circuit breaker; honor the time box. |
+| 12 | [Knowledge-Base Architecture](12-KNOWLEDGE-BASE-ARCHITECTURE.md) | Compile a large fact corpus into a navigable base — raw/compiled/schema layers; pre-compile over query-time synthesis; progressive navigation; lint for decay. |
+| 13 | [Closed-Loop Validation](13-CLOSED-LOOP-VALIDATION.md) | Defense-in-depth correctness — layered validation; bounded iteration to a threshold; classify-then-route failures; fresh-attempt escalation; artifact-backed claims. |
 
 A condensed, numbered one-page version of everything lives in
 [PRINCIPLES-MANIFESTO.md](PRINCIPLES-MANIFESTO.md) — read that first if you want
