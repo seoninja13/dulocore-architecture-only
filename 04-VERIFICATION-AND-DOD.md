@@ -171,6 +171,31 @@ independent lenses catch more, regardless of how many run at once. Tag each find
 principle code and look for cross-lens convergence. Compose review depth by magnitude:
 trivial = none, small = correctness only, medium = ~3 passes, large/critical = ~5 passes.
 
+### P4.6a — Coordinate the lenses: tag findings, detect convergence, hide author context
+
+P4.6 says to use multiple lenses; this is how to *coordinate* them so the output is high-signal rather
+than a pile of opinions.
+
+**Tag every finding to a principle, and treat independent convergence as the strongest signal.** Each
+finding from each lens is tagged to one of a fixed, shared set of principles (the ten in Domain 10 are
+a natural set). When several independent lenses flag the *same* principle on the same artifact, that
+convergence is the highest-confidence signal you have — it means the issue is structural, not stylistic.
+A synthesis step groups findings by principle and surfaces the convergent ones first. Without tagging,
+reviews are opaque suggestion-lists that feel authoritative but can't be reconciled or ranked.
+
+**Hide the author's reasoning from the reviewer.** A reviewer must see only the artifact and the lens
+to apply — not the chain of reasoning that produced it. Authors have already convinced themselves their
+design is right; a reviewer who inherits that reasoning pattern-matches to it instead of evaluating
+cold, and the reasoning errors the author can't see survive. Fresh context is what catches them.
+
+**Portability note.** On a single tier, the sequential fresh-context passes of P4.6 already give you
+independence — preserve it by constructing each pass's prompt with only the artifact, the assigned
+lens, and the required tagging format; never quote a prior pass's findings into a later pass (that
+manufactures groupthink). Record findings in a structured form (one row per finding: lens, principle
+tag, description) and, after all passes, group by principle and elevate any principle flagged by
+multiple independent passes. The vendor-diversity version (different model vendors for different blind
+spots) is unavailable on one tier — distinct lenses with fresh context are the substitute.
+
 ---
 
 ## P4.7 — The self-validation loop before any high-stakes claim
@@ -221,3 +246,32 @@ with real inputs and asserts on output behavior plus a side effect; add an error
 commit tests with the code; run them before pushing. Test-first is ideal but not required —
 tests must simply *be there, and be real,* before you call it done. Enforce the
 "no existence-only" rule in CI where you can.
+
+### P4.8a — Run regression tests in modes matched to each gate's budget
+
+P4.8 makes tests real; this is how to run them so the gates stay fast enough to actually be run.
+
+**Gate tests by cadence and budget, not by aspiration.** A single comprehensive suite is too slow to
+run at a merge gate and too shallow to be the only nightly check. Define distinct subsets keyed to each
+lifecycle gate: a fast pre-merge subset (unit + integration, no slow end-to-end), a medium post-deploy
+smoke (health + critical paths), a comprehensive scheduled run (everything, including end-to-end and
+browser tests), and optional feature-scoped suites. Each gate's budget is set by the latency it can
+tolerate *before people stop running it* — not by the coverage it could theoretically reach.
+
+**Why this is its own principle.** When a pre-merge gate takes many minutes, it silently decays from a
+blocker into a suggestion — nobody disables it, they just start merging without it "just this once."
+Tailoring each gate to a tight budget keeps it cheap enough to enforce; the coverage gap between a fast
+gate and the comprehensive run is expected and is closed by the later gate, which is cheaper than making
+every gate comprehensive. Put teeth where they're affordable: a post-deploy smoke that triggers
+rollback catches what a skipped pre-merge missed.
+
+**DuloCore mechanism.** A single regression runner with modes (pre-merge ~30s, post-deploy ~60s,
+nightly ~minutes, feature-scoped), each wired into the matching gate — pre-merge blocks the merge,
+post-deploy gates go-live with auto-rollback, nightly runs on a timer off the critical path.
+
+**Portability note.** Keep a small test-config listing the subset for each gate (pre-merge, post-deploy,
+nightly, feature) and a lightweight runner that invokes your test tool with the right markers/paths per
+mode. Set an explicit budget per gate, design each subset to fit its budget while hitting that gate's
+most critical failure modes, and document what each gate intentionally skips and which later gate covers
+it. Wire exit codes into your workflow: a failing pre-merge subset blocks the merge; a failing
+post-deploy smoke triggers rollback.

@@ -62,6 +62,9 @@ Each principle has the same four-part shape:
 | 14 | [Workflow Codification](14-WORKFLOW-CODIFICATION.md) | Stop re-inventing procedures — journal derived workflows, check before re-deriving, promote to canonical homes, keep a durable index. |
 | 15 | [Defect Logging](15-DEFECT-LOGGING.md) | No discovered defect is ever lost — log same-session to a typed registry; discoverer owns the entry; verifiable context; severity-as-contract; observable acceptance criteria. |
 | 16 | [Rollout Pattern](16-ROLLOUT-PATTERN.md) | Prove before scale — PoC on a few representative units, verify each explicitly, sample real variance, any failure blocks rollout, size the batch to the risk. |
+| 17 | [Observability](17-OBSERVABILITY.md) | See what agents are doing — consistent event schema; live per-agent status (upsert, parent-scoped); throttle routine but not boundary events; durable rotation-tolerant cursors; retention; cost-capped enrichment. |
+| 18 | [Coordination & Parallel Work](18-COORDINATION-AND-PARALLEL-WORK.md) | Safe concurrency — durable async handoff with fallback+retry; check-then-claim ownership; isolated workspaces + integration gate; group same-resource work; event-driven state; resumable durable steps. |
+| 19 | [Operational Lifecycle](19-OPERATIONAL-LIFECYCLE.md) | Keep it honest over time — explicit task graphs + critical path; reversible shadow→warn→block rollout; multi-mode health checks; heartbeat dead-man's switch; auto-regenerated derived docs. |
 
 A condensed, numbered one-page version of everything lives in
 [PRINCIPLES-MANIFESTO.md](PRINCIPLES-MANIFESTO.md) — read that first if you want

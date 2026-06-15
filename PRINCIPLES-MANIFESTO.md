@@ -51,8 +51,10 @@ domain docs to apply any one principle.
 - **P4.4** An empirical end-to-end run is required; clean code ≠ a working system.
 - **P4.5** Proof-of-concept before scale; actively verify each unit of the small batch.
 - **P4.6** Multiple independent review lenses; no ship after a single pass.
+- **P4.6a** Coordinate the lenses: tag findings to principles, treat independent convergence as the strongest signal, hide the author's reasoning from reviewers.
 - **P4.7** The self-validation loop before any high-stakes claim: state → steel-man → prove → measure blast radius → score confidence.
 - **P4.8** Tests are the speed limit; existence-only tests don't count.
+- **P4.8a** Run regression tests in modes matched to each gate's budget (fast pre-merge, smoke post-deploy, comprehensive nightly); tailor scope to speed, not aspiration.
 
 ## 05 · Autonomy & decision-making
 - **P5.1** Decide by reversibility and blast radius: Autonomous / Confirm-once / User-only.
@@ -157,6 +159,32 @@ domain docs to apply any one principle.
 - **P16.4** Any failure blocks rollout; fix, then re-run a fresh PoC from scratch (not a retry).
 - **P16.5** Size the PoC batch to the risk (smallest for high-blast-radius changes).
 - **P16.6** Document the PoC run as the record that authorized the rollout.
+
+## 17 · Observability
+- **P17.1** Emit a consistent, queryable event schema (fixed fields, a small named-event vocabulary).
+- **P17.2** Track live sub-agent status with one upserted row per agent, scoped to the parent session.
+- **P17.3** Throttle routine status updates, but never throttle boundary events (started/completed/failed).
+- **P17.4** Consume append-only streams through a durable, rotation-tolerant cursor — no re-processing, no loss.
+- **P17.5** Set retention boundaries so the record stays bounded and trustworthy.
+- **P17.6** Status enrichment is optional, cost-capped, and fails safe to raw events.
+
+## 18 · Coordination & parallel work
+- **P18.1** Hand work off through a durable channel, not a synchronous call.
+- **P18.2** Make handoff reliable with a fallback channel and a retry sweep; no message lost to one failure.
+- **P18.3** Check ownership before assigning work; claim atomically; never double-assign.
+- **P18.4** Isolate parallel work in separate workspaces; integrate only at an explicit, conflict-checked gate.
+- **P18.5** Group work that touches the same resource before dispatching in parallel (avoid the silent clobber).
+- **P18.6** Drive state through immutable events folded into a derived store; agents read state, never share mutable state.
+- **P18.7** Make long operations resumable as durable, idempotent steps.
+
+## 19 · Operational lifecycle
+- **P19.1** Represent a plan as an explicit, computable task graph (diagram + structured task list).
+- **P19.2** Justify every dependency edge to expose and delete false sequencing.
+- **P19.3** Compute the critical path and prioritize against it.
+- **P19.4** Roll changes out through a reversible shadow → warn → block lifecycle with a soak at each stage.
+- **P19.5** Check health in modes matched to cadence and consequence (startup-blocking / heartbeat / deep / on-demand).
+- **P19.6** Use a heartbeat as a dead-man's switch for staleness.
+- **P19.7** Regenerate derived documentation on a schedule and commit if changed.
 
 ---
 
