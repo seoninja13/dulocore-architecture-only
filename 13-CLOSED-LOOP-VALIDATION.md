@@ -106,6 +106,25 @@ that baseline — a five-minute rubric, not a two-hour audit. Then route: high e
 means done; otherwise re-iterate at the *level the failure belongs to*, not always at the code
 level. Match the re-entry stage to the failure's scope.
 
+### A portable failure-routing decision tree
+
+The hard part of "route the failure back" is choosing the *right level*. Make it a deterministic
+table keyed on the *scope* of what went wrong — and run it as plain logic, with no model call, so the
+routing itself is reproducible and can't drift:
+
+| Failure scope | What it means | Re-enter at |
+|---|---|---|
+| Atomic | One step is wrong, but the design and plan are sound | Re-code — fix the step and re-verify |
+| File / component | A whole unit is wrong; its plan was off | Re-plan — re-plan that unit, then re-code |
+| Feature | The unit is correct but doesn't meet the spec | Re-document — clarify the spec/requirements, then re-plan |
+| Integration | Units are individually fine but wrong together | Re-architect — revisit the design that joins them |
+
+Read the verification signals, map to a scope, look up the re-entry level, and route there — same
+inputs always produce the same routing. The point this table makes concrete: a failure sent to the
+wrong altitude (re-coding when the *spec* is wrong) just produces a faithful implementation of the
+wrong thing. Bound the retries at each level (a small same-level cap, then a fresh attempt per
+P13.6, then a human), and keep the routing deterministic so it's auditable.
+
 ---
 
 ## P13.5 — Back every validation claim with a checkable artifact

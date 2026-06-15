@@ -48,6 +48,34 @@ model scores consistently against this rubric when given examples.
 | Consistency risk | one right answer | preference-dependent | high variance |
 | Domain breadth | one domain | 2–3 domains | 4+ domains |
 
+### Grid decomposition — a portable method for measuring an unfamiliar problem
+
+The rubric above scores tasks whose shape you already roughly know. When you face a problem whose
+*shape itself* is unclear ("how complex is X, really?"), use a two-round grid before committing to
+expensive deep work. It is a cheap way to discover the axes of a problem and then sample them.
+
+- **Round 1 — discover the columns.** Run several cheap, parallel passes whose only job is to name
+  the *axes of variation* of the problem — the dimensions along which it differs. Deduplicate the
+  proposed axes into a small set of columns. This converts a vague "how big is this" into a concrete
+  set of dimensions.
+- **Round 2 — populate the cells.** For each axis (or each axis-by-case cell), run one cheap pass
+  that evaluates just that cell. One agent, one cell, one atomic judgment — kept small and cheap on
+  purpose.
+- **Synthesize.** A single pass reads the filled grid and produces the verdict: how complex, where
+  the hard cells are, what to do next.
+
+**Why it's worth a separate method.** Sending one expensive deep agent at an unmeasured problem
+either over-spends on something simple or under-covers something genuinely broad — and you can't
+tell which until afterward. The grid spends a little, broadly and cheaply, to find out *before* you
+commit the expensive pass. It is naturally fractal: any cell that comes back flagged as complex can
+itself be expanded into a sub-grid.
+
+**Portability note.** No SDK needed — this is parallel cheap passes plus a synthesis pass. Round 1
+prompts ask only "what are the axes of variation here?"; Round 2 prompts each evaluate a single
+cell; the final pass reads the grid and decides. Keep each cell's work small and the whole pass
+cheap; the grid's value is breadth-first measurement, not depth. Use it whenever you're about to
+ask "what's the shape of this problem" before spending real effort on it.
+
 ---
 
 ## P2.2 — Guarantee decomposition down to atoms for complex work

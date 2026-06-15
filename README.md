@@ -59,6 +59,9 @@ Each principle has the same four-part shape:
 | 11 | [Autonomous Execution](11-AUTONOMOUS-EXECUTION.md) | Running unattended with guardrails — freeze goal/budget/deadline; checkpoint & resume; kill switch; circuit breaker; honor the time box. |
 | 12 | [Knowledge-Base Architecture](12-KNOWLEDGE-BASE-ARCHITECTURE.md) | Compile a large fact corpus into a navigable base — raw/compiled/schema layers; pre-compile over query-time synthesis; progressive navigation; lint for decay. |
 | 13 | [Closed-Loop Validation](13-CLOSED-LOOP-VALIDATION.md) | Defense-in-depth correctness — layered validation; bounded iteration to a threshold; classify-then-route failures; fresh-attempt escalation; artifact-backed claims. |
+| 14 | [Workflow Codification](14-WORKFLOW-CODIFICATION.md) | Stop re-inventing procedures — journal derived workflows, check before re-deriving, promote to canonical homes, keep a durable index. |
+| 15 | [Defect Logging](15-DEFECT-LOGGING.md) | No discovered defect is ever lost — log same-session to a typed registry; discoverer owns the entry; verifiable context; severity-as-contract; observable acceptance criteria. |
+| 16 | [Rollout Pattern](16-ROLLOUT-PATTERN.md) | Prove before scale — PoC on a few representative units, verify each explicitly, sample real variance, any failure blocks rollout, size the batch to the risk. |
 
 A condensed, numbered one-page version of everything lives in
 [PRINCIPLES-MANIFESTO.md](PRINCIPLES-MANIFESTO.md) — read that first if you want

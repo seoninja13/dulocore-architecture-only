@@ -134,6 +134,30 @@ domain docs to apply any one principle.
 - **P13.7** Set the abort condition before you start, and honor it.
 - *(On a single tier there is no stronger model to escalate to — leverage is layering, classification, routing, and thresholds.)*
 
+## 14 · Workflow codification
+- **P14.1** Journal a derived procedure (script, command chain, prompt) before the session ends.
+- **P14.2** Check the catalog for an existing procedure before deriving a new one.
+- **P14.3** Separate detection from promotion; promotion is a deliberate, gated act — never auto-promote.
+- **P14.4** Classify a procedure by what it is, and give it a canonical home accordingly.
+- **P14.5** Stamp provenance on every promoted procedure; the preservation machinery must fail open, never block.
+- **P14.6** Keep a durable, human-readable index of what's been codified (the front door for reuse).
+
+## 15 · Defect logging
+- **P15.1** Log every discovered defect in the session it's discovered — no "later," no "I'll remember."
+- **P15.2** The discoverer owns the log entry, even when someone else owns the fix.
+- **P15.3** Pin the discovery context to something verifiable (test, commit, quoted message), not a narrative.
+- **P15.4** Severity is a defined contract on observable impact (P0–P3), not a feeling of urgency; if unsure, go higher.
+- **P15.5** Acceptance criteria must be observable and testable; "fixed" / "looks correct" / "tests pass" don't count.
+- **P15.6** Deduplicate before logging; annotate or link a recurrence instead of opening a duplicate.
+
+## 16 · Rollout pattern
+- **P16.1** Prove on a few representative units before scaling to the population.
+- **P16.2** Verify each unit explicitly; "no error" is not "success."
+- **P16.3** Sample real variance, not cherry-picked easy cases.
+- **P16.4** Any failure blocks rollout; fix, then re-run a fresh PoC from scratch (not a retry).
+- **P16.5** Size the PoC batch to the risk (smallest for high-blast-radius changes).
+- **P16.6** Document the PoC run as the record that authorized the rollout.
+
 ---
 
 *Extracted from DuloCore, 2026-06-13. Code-free by design — built to be lifted into a different
